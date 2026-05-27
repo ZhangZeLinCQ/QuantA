@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quanta"
+version = "0.2.0"
+description = "A-share short-horizon quant screening, explainable signals, backtesting, per-stock parameter search, and portfolio management."
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0.0",
+  "numpy>=1.24.0",
+  "PyYAML>=6.0.0",
+]
+
+[project.optional-dependencies]
+data = ["akshare>=1.16.0", "requests>=2.31.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+quanta-screen = "quanta.cli.screen:main"
+quanta-backtest = "quanta.cli.backtest:main"
+quanta-optimize = "quanta.cli.optimize:main"
+quanta-daily = "quanta.cli.daily:main"
+quanta-portfolio-bt = "quanta.cli.portfolio_bt:main"
+
+[tool.setuptools.packages.find]
+include = ["quanta*"]

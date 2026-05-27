@@ -1,0 +1,64 @@
+data:
+  kline_dir: "D:/GitProject/dd/low_absorb_screener4_0/data/kline"
+  output_dir: "data/results"
+
+portfolio:
+  max_positions: 2
+  max_new_buys_per_day: 1
+  max_replacements_per_rebalance: 1
+  rebalance_weekdays: [monday, thursday]
+  target_exposure: 0.80
+  cash_buffer_ratio: 0.10
+  min_hold_days: 5
+  max_hold_days: 10
+
+costs:
+  commission_rate: 0.0003
+  stamp_duty_sell_rate: 0.0005
+  slippage_bps: 10
+
+strategy:
+  name: low_absorb
+  lookback_days: 240
+  recent_days: 10
+  min_hit_days: 2
+  lowest_down_percent: 10
+  max_latest_volume_percentile: 30
+  recent_volume_shrink_ratio: 0.70
+  max_20d_drop_pct: 20
+  min_distance_from_60d_low_pct: 3
+  require_not_break_low_volume_low: true
+  require_price_above_ma5: false
+  require_confirm_signal: false
+  min_reward_risk_ratio: 1.5
+  min_low_absorb_score: 70
+  take_profit_pct: 0.08
+  stop_loss_pct: 0.05
+
+# Hybrid scoring weights (used by quanta.cli.daily with --strategy hybrid)
+hybrid:
+  low_absorb_weight: 0.50
+  zhihu_weight: 0.25
+  gpgetter_weight: 0.15
+  per_stock_weight: 0.10
+
+# Zhihu composite scoring thresholds
+zhihu:
+  min_market_cap_yi: 100
+  min_avg_amount_yi: 1.0
+  breakout_near_pct: 3.0
+  breakout_min_volume_ratio: 1.2
+  breakout_min_pct_chg: 1.0
+  pullback_near_ma_pct: 5.0
+  pullback_min_drawdown_pct: 5.0
+  pullback_max_drawdown_pct: 30.0
+  low_absorb_lookback_days: 60
+  low_absorb_recent_days: 10
+  low_absorb_min_hit_days: 2
+  ma120_tolerance_pct: 3.0
+
+# Walk-forward optimization
+optimization:
+  train_ratio: 0.70
+  max_combinations: 300
+  min_trades: 8

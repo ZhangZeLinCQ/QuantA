@@ -1,0 +1,2 @@
+"""Signal rules and explanations."""
+
